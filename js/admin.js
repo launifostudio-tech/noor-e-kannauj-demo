@@ -9,6 +9,7 @@
 
   let currentTab = 'overview';
   let editingProductId = null;
+  let editingCategoryId = null;
 
   function esc(str) {
     return String(str == null ? '' : str)
@@ -192,8 +193,8 @@
             <div class="field">
               <label>Scent Family</label>
               <select name="family">
-                ${['Oud', 'Floral', 'Musk', 'Amber', 'Earth', 'Set'].map(f =>
-                  `<option value="${f}" ${editingObj?.family === f ? 'selected' : ''}>${f}</option>`
+                ${(st.categories || D.FAMILIES.filter(f => f.id !== 'all')).map(c =>
+                  `<option value="${esc(c.id)}" ${editingObj?.family === c.id ? 'selected' : ''}>${esc(c.name)} (${esc(c.id)})</option>`
                 ).join('')}
               </select>
             </div>
@@ -419,25 +420,50 @@
 
   function renderCategories(content, st, root, toastFn) {
     const cats = st.categories || D.FAMILIES.filter(f => f.id !== 'all');
+    const editingCat = editingCategoryId ? cats.find(c => c.id === editingCategoryId) : null;
+
     content.innerHTML = `
       <form id="adm-cat-form" class="kpi-card" style="margin-bottom:20px;">
-        <h4 style="font-size:1.2rem; color:var(--gold-bright); margin-bottom:12px;">Add or Update Category</h4>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; flex-wrap:wrap; gap:8px;">
+          <h4 style="font-size:1.2rem; color:var(--gold-bright); margin:0;">${editingCat ? `Edit Category: ${esc(editingCat.name)}` : 'Add New Category'}</h4>
+          ${editingCat ? `<button type="button" class="btn btn-ghost btn-sm" id="adm-cat-cancel">Cancel Edit</button>` : ''}
+        </div>
         <div class="form-grid">
           <div class="field">
-            <label>Category ID (e.g. Oud, Floral, Wedding)</label>
-            <input name="id" required placeholder="e.g. RoyalGift" />
+            <label>Category ID (e.g. Oud, Floral, RoyalGift)</label>
+            <input name="id" required value="${esc(editingCat?.id || '')}" ${editingCat ? 'readonly style="opacity:0.7;"' : ''} placeholder="e.g. RoyalGift" />
           </div>
           <div class="field">
             <label>Display Name</label>
-            <input name="name" required placeholder="e.g. Royal Gifting" />
+            <input name="name" required value="${esc(editingCat?.name || '')}" placeholder="e.g. Royal Gifting" />
+          </div>
+          <div class="field">
+            <label>Short Description</label>
+            <input name="desc" value="${esc(editingCat?.desc || '')}" placeholder="e.g. Velvet caskets & festive boxes" />
+          </div>
+          <div class="field">
+            <label>Category Image (Optional)</label>
+            <select name="image">
+              <option value="">Default Accent Circle</option>
+              ${D.IMAGE_LIBRARY.map(img =>
+                `<option value="${img.path}" ${editingCat?.image === img.path ? 'selected' : ''}>${esc(img.label)}</option>`
+              ).join('')}
+            </select>
           </div>
           <div class="field full">
-            <label>Short Description</label>
-            <input name="desc" placeholder="e.g. Velvet caskets & festive boxes" />
+            <label>Assign Products to This Category</label>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:8px; background:var(--bg); border:1px solid var(--border-subtle); border-radius:10px; padding:12px; max-height:190px; overflow-y:auto;">
+              ${st.products.map(p => `
+                <label style="display:flex; align-items:center; gap:8px; font-size:0.8rem; color:var(--text-soft); text-transform:none; letter-spacing:0; cursor:pointer;">
+                  <input type="checkbox" name="assignedProducts" value="${esc(p.id)}" ${editingCat && p.family === editingCat.id ? 'checked' : ''} />
+                  <span>${esc(p.name)}</span>
+                </label>
+              `).join('')}
+            </div>
           </div>
         </div>
         <div style="margin-top:14px;">
-          <button type="submit" class="btn btn-primary btn-sm">Save Category</button>
+          <button type="submit" class="btn btn-primary btn-sm">${editingCat ? 'Save Category Changes' : 'Create Category'}</button>
         </div>
       </form>
 
@@ -462,7 +488,10 @@
                   <td>${esc(c.desc)}</td>
                   <td class="mono">${cnt}</td>
                   <td>
-                    <button class="btn btn-danger btn-sm" data-cat-del="${esc(c.id)}">Delete</button>
+                    <div style="display:flex; gap:6px;">
+                      <button class="btn btn-ghost btn-sm" data-cat-edit="${esc(c.id)}">Edit</button>
+                      <button class="btn btn-danger btn-sm" data-cat-del="${esc(c.id)}">Delete</button>
+                    </div>
                   </td>
                 </tr>
               `;
@@ -472,17 +501,35 @@
       </div>
     `;
 
+    const cancelCat = content.querySelector('#adm-cat-cancel');
+    if (cancelCat) {
+      cancelCat.addEventListener('click', () => {
+        editingCategoryId = null;
+        renderAdmin(root, toastFn);
+      });
+    }
+
     content.querySelector('#adm-cat-form').addEventListener('submit', e => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const assigned = fd.getAll('assignedProducts');
       S.saveCategory({
         id: fd.get('id'),
         name: fd.get('name'),
         desc: fd.get('desc'),
-        accent: '#C9A25B'
-      });
-      toastFn('Category saved & live on storefront');
+        image: fd.get('image'),
+        accent: editingCat?.accent || '#C9A25B'
+      }, assigned);
+      editingCategoryId = null;
+      toastFn('Category & product assignments saved!');
       renderAdmin(root, toastFn);
+    });
+
+    content.querySelectorAll('[data-cat-edit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        editingCategoryId = btn.dataset.catEdit;
+        renderAdmin(root, toastFn);
+      });
     });
 
     content.querySelectorAll('[data-cat-del]').forEach(btn => {
@@ -490,6 +537,7 @@
         const id = btn.dataset.catDel;
         if (confirm(`Delete category "${id}"?`)) {
           S.deleteCategory(id);
+          if (editingCategoryId === id) editingCategoryId = null;
           toastFn(`Deleted category "${id}"`);
           renderAdmin(root, toastFn);
         }
