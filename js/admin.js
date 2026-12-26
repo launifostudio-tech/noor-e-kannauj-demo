@@ -30,6 +30,7 @@
       <div class="admin-tabs">
         <button class="admin-tab ${currentTab === 'overview' ? 'active' : ''}" data-admin-tab="overview">Overview &amp; Analytics</button>
         <button class="admin-tab ${currentTab === 'inventory' ? 'active' : ''}" data-admin-tab="inventory">Inventory (${st.products.length})</button>
+        <button class="admin-tab ${currentTab === 'categories' ? 'active' : ''}" data-admin-tab="categories">Categories (${(st.categories || []).length})</button>
         <button class="admin-tab ${currentTab === 'orders' ? 'active' : ''}" data-admin-tab="orders">Orders (${st.orders.length})</button>
         <button class="admin-tab ${currentTab === 'promos' ? 'active' : ''}" data-admin-tab="promos">Promo Codes (${st.promos.length})</button>
         <button class="admin-tab ${currentTab === 'subscribers' ? 'active' : ''}" data-admin-tab="subscribers">Subscribers (${st.subscribers.length})</button>
@@ -43,6 +44,8 @@
       renderOverview(content, st, totalRevenue, lowStock, avgRating, container, toastFn);
     } else if (currentTab === 'inventory') {
       renderInventory(content, st, container, toastFn);
+    } else if (currentTab === 'categories') {
+      renderCategories(content, st, container, toastFn);
     } else if (currentTab === 'orders') {
       renderOrders(content, st, container, toastFn);
     } else if (currentTab === 'promos') {
@@ -96,7 +99,7 @@
         </div>
       </div>
 
-      <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start;">
+      <div class="admin-overview-grid">
         <div class="kpi-card">
           <h4 style="font-size: 1.25rem; margin-bottom: 14px; color: var(--gold-bright);">Units in Vault by Scent Family</h4>
           <svg viewBox="0 0 560 220" width="100%" style="display:block;">
@@ -408,6 +411,86 @@
         if (p && confirm(`Delete "${p.name}" from the storefront?`)) {
           S.deleteProduct(p.id);
           toastFn(`Removed "${p.name}"`);
+          renderAdmin(root, toastFn);
+        }
+      });
+    });
+  }
+
+  function renderCategories(content, st, root, toastFn) {
+    const cats = st.categories || D.FAMILIES.filter(f => f.id !== 'all');
+    content.innerHTML = `
+      <form id="adm-cat-form" class="kpi-card" style="margin-bottom:20px;">
+        <h4 style="font-size:1.2rem; color:var(--gold-bright); margin-bottom:12px;">Add or Update Category</h4>
+        <div class="form-grid">
+          <div class="field">
+            <label>Category ID (e.g. Oud, Floral, Wedding)</label>
+            <input name="id" required placeholder="e.g. RoyalGift" />
+          </div>
+          <div class="field">
+            <label>Display Name</label>
+            <input name="name" required placeholder="e.g. Royal Gifting" />
+          </div>
+          <div class="field full">
+            <label>Short Description</label>
+            <input name="desc" placeholder="e.g. Velvet caskets & festive boxes" />
+          </div>
+        </div>
+        <div style="margin-top:14px;">
+          <button type="submit" class="btn btn-primary btn-sm">Save Category</button>
+        </div>
+      </form>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Products</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${cats.map(c => {
+              const cnt = st.products.filter(p => p.family === c.id).length;
+              return `
+                <tr>
+                  <td class="mono" style="color:var(--gold-bright);">${esc(c.id)}</td>
+                  <td><strong style="color:var(--text);">${esc(c.name)}</strong></td>
+                  <td>${esc(c.desc)}</td>
+                  <td class="mono">${cnt}</td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" data-cat-del="${esc(c.id)}">Delete</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    content.querySelector('#adm-cat-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      S.saveCategory({
+        id: fd.get('id'),
+        name: fd.get('name'),
+        desc: fd.get('desc'),
+        accent: '#C9A25B'
+      });
+      toastFn('Category saved & live on storefront');
+      renderAdmin(root, toastFn);
+    });
+
+    content.querySelectorAll('[data-cat-del]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.catDel;
+        if (confirm(`Delete category "${id}"?`)) {
+          S.deleteCategory(id);
+          toastFn(`Deleted category "${id}"`);
           renderAdmin(root, toastFn);
         }
       });
