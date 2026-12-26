@@ -471,7 +471,7 @@
     emit('promos');
   }
 
-  function saveCategory(catData) {
+  function saveCategory(catData, assignedProductIds) {
     if (!state.categories) state.categories = deepClone(D.FAMILIES.filter(f => f.id !== 'all'));
     const cleanId = (catData.id || catData.name || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
     if (!cleanId) return;
@@ -480,10 +480,22 @@
       id: cleanId,
       name: catData.name.trim(),
       desc: (catData.desc || '').trim(),
+      image: catData.image || (idx >= 0 ? state.categories[idx].image : '') || '',
       accent: catData.accent || '#C9A25B'
     };
     if (idx >= 0) state.categories[idx] = entry;
     else state.categories.push(entry);
+
+    if (Array.isArray(assignedProductIds)) {
+      const idSet = new Set(assignedProductIds);
+      state.products.forEach(p => {
+        if (idSet.has(p.id)) {
+          p.family = cleanId;
+        } else if (p.family === cleanId) {
+          p.family = 'Oud';
+        }
+      });
+    }
     emit('categories');
   }
 
