@@ -150,8 +150,15 @@
     $('#filter-price-val').textContent = S.formatPrice(Number($('#filter-price').value));
   }
 
-  /* ---- Family Quick-Filter Strip ---- */
+  /* ---- Family Quick-Filter Strip & Dedicated Category Page ---- */
   function openCategoryView(famId) {
+    if (famId === 'all') {
+      document.body.classList.remove('category-page-active');
+      S.resetFilters();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    document.body.classList.add('category-page-active');
     S.setFilter({
       family: famId,
       intensity: 'all',
@@ -159,8 +166,7 @@
       maxPriceINR: 6000,
       search: ''
     });
-    const el = $('#collection');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function renderFamilies() {
@@ -271,14 +277,17 @@
           <h3>${esc(catMeta.name)}</h3>
           <p>${esc(catMeta.desc)} · ${items.length} creation(s)</p>
         </div>
-        <button type="button" class="btn btn-outline btn-sm" id="back-all-collections-btn">← Back to All Collections</button>
+        <button type="button" class="btn btn-outline btn-sm" id="back-all-collections-btn">← Back to Storefront</button>
       `;
       $('#back-all-collections-btn').onclick = () => {
         $$('[data-mood-filter]').forEach(b => b.classList.remove('active'));
+        document.body.classList.remove('category-page-active');
         S.resetFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       };
     } else if (catBanner) {
       catBanner.style.display = 'none';
+      document.body.classList.remove('category-page-active');
     }
 
     if (!items.length) {
