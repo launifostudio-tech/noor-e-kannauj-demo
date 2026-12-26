@@ -2535,6 +2535,26 @@ h1, h2, h3, h4 {
   color: var(--text-soft);
 }
 
+/* ---- True Dedicated Category Page Mode ---- */
+body.category-page-active .hero,
+body.category-page-active .family-strip,
+body.category-page-active .mood-section,
+body.category-page-active #blender,
+body.category-page-active #finder,
+body.category-page-active #craft,
+body.category-page-active #discovery,
+body.category-page-active #reviews,
+body.category-page-active #collection .section-head,
+body.category-page-active #collection .filter-bar,
+body.category-page-active #collection .catalog-meta {
+  display: none !important;
+}
+
+body.category-page-active #collection {
+  padding-top: 36px;
+  min-height: 70vh;
+}
+
 /* ---- Final Cascade Mobile Overrides (Always Win) ---- */
 @media (max-width: 768px) {
   .modal {
