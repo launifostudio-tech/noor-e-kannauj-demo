@@ -15,6 +15,7 @@
   function createInitialState() {
     return {
       currency: 'INR',
+      categories: deepClone(D.FAMILIES.filter(f => f.id !== 'all')),
       products: deepClone(D.DEFAULT_PRODUCTS),
       cart: [],
       wishlist: ['noor-royal-oudh'],
@@ -470,6 +471,29 @@
     emit('promos');
   }
 
+  function saveCategory(catData) {
+    if (!state.categories) state.categories = deepClone(D.FAMILIES.filter(f => f.id !== 'all'));
+    const cleanId = (catData.id || catData.name || '').trim().replace(/[^a-zA-Z0-9_-]/g, '');
+    if (!cleanId) return;
+    const idx = state.categories.findIndex(c => c.id === cleanId);
+    const entry = {
+      id: cleanId,
+      name: catData.name.trim(),
+      desc: (catData.desc || '').trim(),
+      accent: catData.accent || '#C9A25B'
+    };
+    if (idx >= 0) state.categories[idx] = entry;
+    else state.categories.push(entry);
+    emit('categories');
+  }
+
+  function deleteCategory(catId) {
+    if (!state.categories) return;
+    state.categories = state.categories.filter(c => c.id !== catId);
+    if (state.filters.family === catId) state.filters.family = 'all';
+    emit('categories');
+  }
+
   function deletePromo(code) {
     state.promos = state.promos.filter(p => p.code !== code);
     if (state.activePromo === code) state.activePromo = null;
@@ -511,6 +535,8 @@
     addPromo,
     togglePromo,
     deletePromo,
+    saveCategory,
+    deleteCategory,
     resetAllData
   };
 })();
