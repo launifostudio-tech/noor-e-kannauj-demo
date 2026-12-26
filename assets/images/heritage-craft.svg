@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720">
+  <defs>
+    <radialGradient id="workshop" cx="44%" cy="56%" r="65%">
+      <stop offset="0%" stop-color="#533219"/>
+      <stop offset="45%" stop-color="#1E140E"/>
+      <stop offset="100%" stop-color="#0A0807"/>
+    </radialGradient>
+    <radialGradient id="ember" cx="38%" cy="84%" r="32%">
+      <stop offset="0%" stop-color="#F08B2A" stop-opacity="0.65"/>
+      <stop offset="45%" stop-color="#B84B16" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="copper" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A2512"/>
+      <stop offset="22%" stop-color="#C87439"/>
+      <stop offset="46%" stop-color="#F0B173"/>
+      <stop offset="72%" stop-color="#9B4D21"/>
+      <stop offset="100%" stop-color="#3B1C0D"/>
+    </linearGradient>
+    <linearGradient id="copperRound" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#F2B378"/>
+      <stop offset="32%" stop-color="#BA642D"/>
+      <stop offset="72%" stop-color="#6B3115"/>
+      <stop offset="100%" stop-color="#2F1408"/>
+    </linearGradient>
+    <linearGradient id="bamboo" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#DFBF82"/>
+      <stop offset="50%" stop-color="#9E763B"/>
+      <stop offset="100%" stop-color="#4B3418"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2B363A"/>
+      <stop offset="100%" stop-color="#0E1416"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="720" fill="url(#workshop)"/>
+  <!-- Warm hearth glow -->
+  <ellipse cx="420" cy="600" rx="380" ry="200" fill="url(#ember)"/>
+  <circle cx="420" cy="390" r="240" fill="#E39747" opacity="0.16" filter="url(#glow)"/>
+
+  <!-- Atmospheric arched brick wall silhouette -->
+  <path d="M120 720 L120 260 Q600 10 1080 260 L1080 720 Z" fill="none" stroke="#C9A25B" stroke-opacity="0.14" stroke-width="2"/>
+  <path d="M160 720 L160 280 Q600 50 1040 280 L1040 720 Z" fill="none" stroke="#C9A25B" stroke-opacity="0.08" stroke-width="1"/>
+
+  <!-- Floor -->
+  <rect x="0" y="592" width="1200" height="128" fill="#120D0A"/>
+  <line x1="0" y1="592" x2="1200" y2="592" stroke="#C9A25B" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Soft fragrant steam plumes -->
+  <g fill="#F4DFB4" opacity="0.07" filter="url(#glow)">
+    <ellipse cx="420" cy="180" rx="130" ry="70"/>
+    <ellipse cx="620" cy="150" rx="160" ry="60"/>
+    <ellipse cx="835" cy="240" rx="95" ry="50"/>
+  </g>
+
+  <!-- Clay Hearth (Chulha) under Deg -->
+  <path d="M275 596 L310 492 L530 492 L565 596 Z" fill="#2A1A13" stroke="#7A4C2C" stroke-opacity="0.45" stroke-width="2"/>
+  <!-- Glowing fire mouth -->
+  <path d="M368 596 Q420 520 472 596 Z" fill="#F08A28" opacity="0.78" filter="url(#soft)"/>
+  <path d="M388 596 Q420 544 452 596 Z" fill="#FFE08C" opacity="0.9"/>
+
+  <!-- Traditional Hammered Copper Deg (Main Still) -->
+  <ellipse cx="420" cy="400" rx="158" ry="126" fill="url(#copperRound)"/>
+  <!-- Specular hammer sheen arc -->
+  <path d="M302 365 C312 316 358 290 408 290" stroke="#FFD6A0" stroke-opacity="0.38" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <!-- Neck and cotton-clay seal (Sarposh) -->
+  <rect x="352" y="246" width="136" height="44" rx="12" fill="url(#copper)"/>
+  <rect x="342" y="274" width="156" height="22" rx="11" fill="#C9A878" opacity="0.88"/>
+  <path d="M368 246 C368 206 392 184 420 184 C448 184 472 206 472 246 Z" fill="url(#copperRound)"/>
+
+  <!-- Hollow Bamboo Condenser Pipe (Chonga) -->
+  <line x1="454" y1="212" x2="808" y2="392" stroke="url(#bamboo)" stroke-width="22" stroke-linecap="round"/>
+  <line x1="454" y1="208" x2="808" y2="388" stroke="#FFF0C8" stroke-opacity="0.28" stroke-width="4" stroke-linecap="round"/>
+  <!-- Bamboo joint rings -->
+  <g stroke="#563918" stroke-width="4" opacity="0.75">
+    <line x1="538" y1="244" x2="528" y2="264"/>
+    <line x1="628" y1="290" x2="618" y2="310"/>
+    <line x1="718" y1="336" x2="708" y2="356"/>
+  </g>
+
+  <!-- Cooling Water Basin (Tandi) -->
+  <rect x="706" y="476" width="276" height="122" rx="12" fill="#2A1D16" stroke="#C9A25B" stroke-opacity="0.28" stroke-width="2"/>
+  <rect x="720" y="492" width="248" height="32" rx="4" fill="url(#water)"/>
+  <line x1="734" y1="504" x2="950" y2="504" stroke="#8EB3BA" stroke-opacity="0.28" stroke-width="2"/>
+
+  <!-- Submerged Copper Bhapka (Receiver Vessel) -->
+  <circle cx="844" cy="468" r="88" fill="url(#copperRound)"/>
+  <rect x="810" y="366" width="68" height="38" rx="10" fill="url(#copper)"/>
+  <path d="M776 426 C790 398 814 388 844 388" stroke="#FFE0AF" stroke-opacity="0.4" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+  <!-- Subtle foreground brass oil bowl & rose petals -->
+  <ellipse cx="195" cy="596" rx="74" ry="18" fill="url(#copper)"/>
+  <path d="M121 596 C128 634 262 634 269 596 Z" fill="#6B3718"/>
+  <g fill="#B34256">
+    <ellipse cx="176" cy="586" rx="18" ry="8" transform="rotate(-12 176 586)"/>
+    <ellipse cx="204" cy="584" rx="20" ry="8" transform="rotate(14 204 584)"/>
+    <ellipse cx="188" cy="579" rx="16" ry="7"/>
+  </g>
+  <!-- Scattered saffron & golden particles -->
+  <g fill="#F0CF89" opacity="0.55">
+    <circle cx="310" cy="210" r="2"/><circle cx="520" cy="145" r="2.2"/>
+    <circle cx="710" cy="215" r="1.8"/><circle cx="940" cy="260" r="2.4"/>
+    <circle cx="240" cy="340" r="1.6"/><circle cx="1010" cy="390" r="1.8"/>
+    <circle cx="490" cy="470" r="2.2"/><circle cx="620" cy="450" r="1.8"/>
+  </g>
+
+  <!-- Subtle editorial labels (purely illustrative technical diagram) -->
+  <g font-family="Georgia, serif" font-size="14" letter-spacing="3" fill="#E8CA8C" opacity="0.72" text-anchor="middle">
+    <text x="420" y="646">DEG · COPPER STILL</text>
+    <text x="636" y="256" transform="rotate(27 636 256)">CHONGA · BAMBOO</text>
+    <text x="844" y="646">BHAPKA · RECEIVER</text>
+  </g>
+</svg>
