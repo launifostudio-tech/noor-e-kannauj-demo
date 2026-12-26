@@ -151,16 +151,31 @@
   }
 
   /* ---- Family Quick-Filter Strip ---- */
+  function openCategoryView(famId) {
+    S.setFilter({
+      family: famId,
+      intensity: 'all',
+      occasion: 'all',
+      maxPriceINR: 6000,
+      search: ''
+    });
+    const el = $('#collection');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function renderFamilies() {
     const st = S.getState();
     const grid = $('#family-grid');
-    grid.innerHTML = D.FAMILIES.map(f => {
+    const allFamilies = [{ id: 'all', name: 'All Ittars', desc: 'Complete seasonal vault', accent: '#C9A25B' }]
+      .concat(st.categories || D.FAMILIES.filter(f => f.id !== 'all'));
+
+    grid.innerHTML = allFamilies.map(f => {
       const count = f.id === 'all'
         ? st.products.length
         : st.products.filter(p => p.family === f.id).length;
       const isActive = st.filters.family === f.id;
       return `
-        <button class="family-card ${isActive ? 'active' : ''}" data-family="${f.id}">
+        <button class="family-card ${isActive ? 'active' : ''}" data-family="${esc(f.id)}">
           <span class="family-dot" style="background:${f.accent || '#C9A25B'}; color:${f.accent || '#C9A25B'};"></span>
           <span class="family-name">${esc(f.name)}</span>
           <span class="family-desc">${esc(f.desc)} · ${count}</span>
@@ -170,20 +185,16 @@
 
     $$('[data-family]', grid).forEach(btn => {
       btn.addEventListener('click', () => {
-        S.setFilter({ family: btn.dataset.family });
-        const el = $('#collection');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openCategoryView(btn.dataset.family);
       });
     });
 
-    // Wire Shop by Mood & Occasion cards
+    // Wire Shop by Mood & Occasion cards (resets conflicting filters!)
     $$('[data-mood-filter]').forEach(btn => {
       btn.onclick = () => {
         const fam = btn.dataset.moodFilter;
         $$('[data-mood-filter]').forEach(b => b.classList.toggle('active', b === btn));
-        S.setFilter({ family: fam });
-        const el = $('#collection');
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        openCategoryView(fam);
       };
     });
 
@@ -238,6 +249,37 @@
         else S.setFilter({ [k]: 'all' });
       });
     });
+
+    // Dedicated Category Collection View Banner
+    let catBanner = $('#category-view-banner');
+    if (st.filters.family !== 'all') {
+      const catMeta = (st.categories || D.FAMILIES).find(c => c.id === st.filters.family) || {
+        id: st.filters.family,
+        name: st.filters.family,
+        desc: 'Curated creations from this collection.'
+      };
+      if (!catBanner) {
+        catBanner = document.createElement('div');
+        catBanner.id = 'category-view-banner';
+        catBanner.className = 'category-view-banner';
+        grid.parentNode.insertBefore(catBanner, grid);
+      }
+      catBanner.style.display = 'flex';
+      catBanner.innerHTML = `
+        <div>
+          <span style="font-size:0.7rem; letter-spacing:0.18em; text-transform:uppercase; color:var(--gold);">Category Collection</span>
+          <h3>${esc(catMeta.name)}</h3>
+          <p>${esc(catMeta.desc)} · ${items.length} creation(s)</p>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="back-all-collections-btn">← Back to All Collections</button>
+      `;
+      $('#back-all-collections-btn').onclick = () => {
+        $$('[data-mood-filter]').forEach(b => b.classList.remove('active'));
+        S.resetFilters();
+      };
+    } else if (catBanner) {
+      catBanner.style.display = 'none';
+    }
 
     if (!items.length) {
       grid.innerHTML = `
