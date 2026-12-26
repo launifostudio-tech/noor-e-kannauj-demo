@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <defs>
+    <radialGradient id="bg" cx="52%" cy="46%" r="65%">
+      <stop offset="0%" stop-color="#351C20"/>
+      <stop offset="48%" stop-color="#191112"/>
+      <stop offset="100%" stop-color="#0C0908"/>
+    </radialGradient>
+    <radialGradient id="rimGlow" cx="50%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#C96574" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#9A3B4A" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="floor" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1F1514"/>
+      <stop offset="100%" stop-color="#0B0807"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6A4D24"/>
+      <stop offset="28%" stop-color="#E6C885"/>
+      <stop offset="52%" stop-color="#B88E46"/>
+      <stop offset="76%" stop-color="#F1D89B"/>
+      <stop offset="100%" stop-color="#5B3F1B"/>
+    </linearGradient>
+    <linearGradient id="roseOil" x1="15%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#DF6D7E"/>
+      <stop offset="38%" stop-color="#AE3449"/>
+      <stop offset="78%" stop-color="#6D1B2A"/>
+      <stop offset="100%" stop-color="#43101A"/>
+    </linearGradient>
+    <linearGradient id="glassShine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.52"/>
+      <stop offset="18%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="72%" stop-color="#FFD4DC" stop-opacity="0.03"/>
+      <stop offset="92%" stop-color="#F0C87F" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="petal1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#D46A7C"/>
+      <stop offset="55%" stop-color="#9A2D42"/>
+      <stop offset="100%" stop-color="#4D1320"/>
+    </linearGradient>
+    <filter id="softBlur" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="tinyShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="800" fill="url(#bg)"/>
+  <circle cx="400" cy="430" r="290" fill="url(#rimGlow)"/>
+
+  <!-- Slate surface -->
+  <rect x="0" y="608" width="800" height="192" fill="url(#floor)"/>
+  <line x1="0" y1="608" x2="800" y2="608" stroke="#C9A25B" stroke-opacity="0.16" stroke-width="1"/>
+
+  <!-- Soft caustic glow under bottle -->
+  <ellipse cx="400" cy="628" rx="145" ry="26" fill="#B53E54" opacity="0.32" filter="url(#softBlur)"/>
+  <ellipse cx="400" cy="626" rx="88" ry="14" fill="#000000" opacity="0.72" filter="url(#tinyShadow)"/>
+
+  <!-- Reflection of bottle on dark slate -->
+  <g opacity="0.17" transform="translate(0, 1252) scale(1, -0.45)">
+    <path d="M400 280 C475 385 516 475 510 550 C504 606 462 630 400 630 C338 630 296 606 290 550 C284 475 325 385 400 280 Z" fill="#C94E64"/>
+  </g>
+
+  <!-- Ornate brass neck & filigree spire cap -->
+  <g>
+    <!-- Spire finial -->
+    <path d="M400 105 C405 130 412 152 409 168 L391 168 C388 152 395 130 400 105 Z" fill="url(#brass)"/>
+    <circle cx="400" cy="176" r="14" fill="url(#brass)"/>
+    <path d="M366 218 C366 196 382 184 400 184 C418 184 434 196 434 218 L440 250 L360 250 Z" fill="url(#brass)"/>
+    <!-- Filigree rings -->
+    <rect x="352" y="248" width="96" height="14" rx="4" fill="url(#brass)"/>
+    <rect x="358" y="264" width="84" height="10" rx="3" fill="url(#brass)" opacity="0.9"/>
+    <rect x="348" y="276" width="104" height="16" rx="5" fill="url(#brass)"/>
+    <!-- Fine collar dots -->
+    <g fill="#4E3514" opacity="0.65">
+      <circle cx="364" cy="284" r="2.2"/><circle cx="378" cy="284" r="2.2"/>
+      <circle cx="392" cy="284" r="2.2"/><circle cx="406" cy="284" r="2.2"/>
+      <circle cx="420" cy="284" r="2.2"/><circle cx="434" cy="284" r="2.2"/>
+    </g>
+  </g>
+
+  <!-- Teardrop outer crystal vessel -->
+  <path d="M372 292 L428 292 C466 365 524 468 518 548 C512 608 466 632 400 632 C334 632 288 608 282 548 C276 468 334 365 372 292 Z"
+        fill="#241315" stroke="#E8C988" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Inner thick glass base & rose oil -->
+  <path d="M380 326 L420 326 C453 388 500 476 495 544 C490 590 454 610 400 610 C346 610 310 590 305 544 C300 476 347 388 380 326 Z"
+        fill="url(#roseOil)"/>
+
+  <!-- Dipstick visible inside glowing rose oil -->
+  <rect x="397" y="294" width="6" height="295" rx="3" fill="#FFF0F2" opacity="0.24"/>
+
+  <!-- Meniscus surface shimmer -->
+  <ellipse cx="400" cy="366" rx="32" ry="7" fill="#FFA8B8" opacity="0.38"/>
+
+  <!-- Facet cuts on crystal teardrop -->
+  <g stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.2" fill="none">
+    <path d="M400 296 L400 626"/>
+    <path d="M372 296 Q336 470 344 618"/>
+    <path d="M428 296 Q464 470 456 618"/>
+    <path d="M294 495 Q400 520 506 495"/>
+    <path d="M318 420 Q400 440 482 420"/>
+  </g>
+
+  <!-- Glass sheen overlay -->
+  <path d="M372 292 L428 292 C466 365 524 468 518 548 C512 608 466 632 400 632 C334 632 288 608 282 548 C276 468 334 365 372 292 Z"
+        fill="url(#glassShine)"/>
+  <path d="M322 505 C322 455 344 398 370 346" stroke="#FFFFFF" stroke-opacity="0.58" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M486 520 C486 558 470 590 436 602" stroke="#F4D392" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- Ornamental golden neck band ring -->
+  <rect x="334" y="618" width="132" height="10" rx="5" fill="url(#brass)" opacity="0.22"/>
+
+  <!-- Lush Damask rose petals on dark slate -->
+  <g transform="translate(215, 622) rotate(-14)">
+    <ellipse cx="0" cy="0" rx="74" ry="26" fill="url(#petal1)"/>
+    <ellipse cx="-14" cy="-5" rx="48" ry="12" fill="#E68191" opacity="0.3"/>
+    <circle cx="18" cy="-4" r="3" fill="#FFFFFF" opacity="0.72"/>
+    <circle cx="-22" cy="3" r="2.2" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+  <g transform="translate(566, 626) rotate(12)">
+    <ellipse cx="0" cy="0" rx="82" ry="28" fill="url(#petal1)"/>
+    <ellipse cx="14" cy="-6" rx="50" ry="12" fill="#E88697" opacity="0.28"/>
+    <circle cx="-14" cy="-5" r="3.4" fill="#FFFFFF" opacity="0.78"/>
+    <circle cx="28" cy="1" r="2.4" fill="#FFFFFF" opacity="0.6"/>
+  </g>
+  <g transform="translate(495, 650) rotate(-6)">
+    <ellipse cx="0" cy="0" rx="56" ry="18" fill="url(#petal1)"/>
+    <circle cx="-8" cy="-2" r="2.5" fill="#FFFFFF" opacity="0.68"/>
+  </g>
+  <!-- Subtle floating golden motes -->
+  <g fill="#F0CF89" opacity="0.5">
+    <circle cx="235" cy="280" r="1.8"/><circle cx="575" cy="235" r="2.2"/>
+    <circle cx="615" cy="405" r="1.4"/><circle cx="192" cy="422" r="1.6"/>
+    <circle cx="520" cy="165" r="1.2"/>
+  </g>
+</svg>
