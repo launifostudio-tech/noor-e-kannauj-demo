@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Noor-e-Kannauj — Artisanal Ittar & Pure Perfume Oils</title>
+  <meta name="description" content="Hand-distilled alcohol-free ittars from Kannauj since 1924. Shop aged Assam oud, sunrise damask rose, saffron, white musk, and blend your own custom attar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcement-bar">
+    <div class="announcement-inner" id="announcement-text">
+      <span>Complimentary Brass Dipstick with every order · Use code</span>
+      <button class="announcement-code" data-copy-promo="NOOR15" title="Click to copy promo code">NOOR15</button>
+      <span>for 15% off above ₹1,500</span>
+    </div>
+    <button class="announcement-close" id="announcement-close" aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-row">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 2L14 7H10L12 2Z" />
+            <path d="M9.5 7H14.5L15 10C17.5 11.8 18.5 14.5 18.5 17C18.5 20.1 15.6 22 12 22C8.4 22 5.5 20.1 5.5 17C5.5 14.5 6.5 11.8 9 10L9.5 7Z" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Noor-e-Kannauj</span>
+          <span class="brand-sub">Est. 1924 · Pure Ittar</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+        <a href="#collection">Collection</a>
+        <a href="#blender">Blend Studio</a>
+        <a href="#finder">Scent Finder</a>
+        <a href="#craft">Our Craft</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <select id="currency-select" class="currency-select" aria-label="Currency selector">
+          <option value="INR">INR ₹</option>
+          <option value="USD">USD $</option>
+          <option value="AED">AED د.إ</option>
+          <option value="GBP">GBP £</option>
+        </select>
+
+        <button class="icon-btn" id="open-search-btn" aria-label="Search fragrances (Press /)">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="7" /><path d="M20 20L16.5 16.5" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="open-orders-btn" aria-label="Track orders">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 8L12 3L3 8V16L12 21L21 16V8Z" /><path d="M3 8L12 13L21 8" /><path d="M12 13V21" />
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="open-wishlist-btn" aria-label="Wishlist">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 20.5C12 20.5 4 15.2 4 9.2C4 6.6 6 4.5 8.5 4.5C10.1 4.5 11.4 5.3 12 6.5C12.6 5.3 13.9 4.5 15.5 4.5C18 4.5 20 6.6 20 9.2C20 15.2 12 20.5 12 20.5Z" />
+          </svg>
+          <span class="badge hidden" id="wishlist-badge">0</span>
+        </button>
+
+        <button class="icon-btn" id="open-cart-btn" aria-label="Shopping bag">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 7H18L19.5 20H4.5L6 7Z" /><path d="M9 7V5.5C9 3.8 10.3 2.5 12 2.5C13.7 2.5 15 3.8 15 5.5V7" />
+          </svg>
+          <span class="badge hidden" id="cart-badge">0</span>
+        </button>
+
+        <button class="admin-pill" id="open-admin-btn" title="Open Store Manager Console">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="3" /><path d="M19.4 15A1.65 1.65 0 0 0 19.73 16.82L19.79 16.88A2 2 0 1 1 16.96 19.71L16.9 19.65A1.65 1.65 0 0 0 15.08 19.32A1.65 1.65 0 0 0 14.08 20.83V21A2 2 0 1 1 10.08 21V20.91A1.65 1.65 0 0 0 9 19.4A1.65 1.65 0 0 0 7.18 19.73L7.12 19.79A2 2 0 1 1 4.29 16.96L4.35 16.9A1.65 1.65 0 0 0 4.68 15.08A1.65 1.65 0 0 0 3.17 14.08H3A2 2 0 1 1 3 10.08H3.09A1.65 1.65 0 0 0 4.6 9A1.65 1.65 0 0 0 4.27 7.18L4.21 7.12A2 2 0 1 1 7.04 4.29L7.1 4.35A1.65 1.65 0 0 0 8.92 4.68H9A1.65 1.65 0 0 0 10 3.17V3A2 2 0 1 1 14 3V3.09A1.65 1.65 0 0 0 15 4.6A1.65 1.65 0 0 0 16.82 4.27L16.88 4.21A2 2 0 1 1 19.71 7.04L19.65 7.1A1.65 1.65 0 0 0 19.32 8.92V9A1.65 1.65 0 0 0 20.83 10H21A2 2 0 1 1 21 14H20.91A1.65 1.65 0 0 0 19.4 15Z" />
+          </svg>
+          <span class="lbl">Admin</span>
+        </button>
+
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="3" y1="7" x2="21" y2="7" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <img src="assets/images/hero.jpg" alt="Hand-cut crystal ittar bottles with antique brass caps on dark basalt stone beside oud chips, rose petals, and saffron threads" class="hero-bg" />
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">Deg-Bhapka Distilled · Kannauj, India</div>
+          <h1 class="hero-title">Liquid Gold,<br />Distilled by <em>Patience.</em></h1>
+          <p class="hero-subtitle">
+            Alcohol-free heritage ittars captured inside hammered copper stills and aged sandalwood oil. One whisper at your pulse points lingers from sunrise through midnight.
+          </p>
+          <div class="hero-ctas">
+            <a href="#collection" class="btn btn-primary">Explore Collection</a>
+            <a href="#blender" class="btn btn-outline">Craft Custom Ittar</a>
+          </div>
+          <div class="hero-trust">
+            <div>
+              <div class="trust-val">100+</div>
+              <div class="trust-lbl">Years Heritage</div>
+            </div>
+            <div>
+              <div class="trust-val">0%</div>
+              <div class="trust-lbl">Alcohol · Pure Oil</div>
+            </div>
+            <div>
+              <div class="trust-val">48 hr</div>
+              <div class="trust-lbl">Skin Longevity</div>
+            </div>
+            <div>
+              <div class="trust-val">4.9 ★</div>
+              <div class="trust-lbl">Patron Rating</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scent Family Quick-Filter Strip -->
+    <section class="family-strip" aria-label="Scent families">
+      <div class="container">
+        <div class="family-grid" id="family-grid"></div>
+      </div>
+    </section>
+
+    <!-- Shop by Mood & Occasion (Reference-Inspired Circular Section) -->
+    <section class="mood-section" id="moods" aria-label="Shop by mood and occasion">
+      <div class="container">
+        <div class="mood-header">
+          <div>
+            <div class="mood-eyebrow">Curated Personas</div>
+            <h2 class="mood-title">Shop by Mood &amp; <em>Occasion</em></h2>
+          </div>
+          <a href="#collection" class="mood-view-all" id="mood-view-all">View All →</a>
+        </div>
+        <div class="mood-grid">
+          <button type="button" class="mood-card" data-mood-filter="Floral">
+            <div class="mood-circle">
+              <img src="assets/images/kannauj-gulab.svg" alt="For Her — Elegant and Floral Ittars" />
+            </div>
+            <span class="mood-label">For Her</span>
+            <p class="mood-sub">Elegant &amp; Floral</p>
+          </button>
+
+          <button type="button" class="mood-card" data-mood-filter="Oud">
+            <div class="mood-circle">
+              <img src="assets/images/royal-oudh.jpg" alt="For Him — Bold and Woody Ittars" />
+            </div>
+            <span class="mood-label">For Him</span>
+            <p class="mood-sub">Bold &amp; Woody</p>
+          </button>
+
+          <button type="button" class="mood-card" data-mood-filter="Musk">
+            <div class="mood-circle">
+              <img src="assets/images/misk-tahara.jpg" alt="Unisex — Modern and Timeless Ittars" />
+            </div>
+            <span class="mood-label">Unisex</span>
+            <p class="mood-sub">Modern &amp; Timeless</p>
+          </button>
+
+          <button type="button" class="mood-card" data-mood-filter="Set">
+            <div class="mood-circle">
+              <img src="assets/images/discovery-set.jpg" alt="Discovery Gift Sets — Curated Velvet Box" />
+            </div>
+            <span class="mood-label">Discovery Gift Sets</span>
+            <p class="mood-sub">Try All Signature Scents</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dynamic Catalog Section -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The Vault</div>
+          <h2 class="section-title">Signature <em>Ittar</em> Collection</h2>
+          <p class="section-desc">
+            Select your bottle volume, compare projection and longevity, or click any creation to inspect its olfactory pyramid and artisan distillation notes.
+          </p>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-search">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" /><path d="M20 20L16.5 16.5" />
+            </svg>
+            <input type="search" id="catalog-search" placeholder="Search by name, note (rose, oud, saffron, rain)..." />
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-intensity">Intensity</label>
+            <select id="filter-intensity" class="filter-select">
+              <option value="all">All Strengths</option>
+              <option value="Soft">Soft · Intimate</option>
+              <option value="Medium">Medium · Balanced</option>
+              <option value="Bold">Bold · Royal</option>
+            </select>
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-occasion">Occasion</label>
+            <select id="filter-occasion" class="filter-select">
+              <option value="all">Any Occasion</option>
+              <option value="Daily">Daily</option>
+              <option value="Evening">Evening</option>
+              <option value="Wedding">Wedding</option>
+              <option value="Festive">Festive</option>
+              <option value="Prayer">Prayer</option>
+              <option value="Gifting">Gifting</option>
+            </select>
+          </div>
+
+          <div class="filter-control price-range-wrap">
+            <label for="filter-price">Max 6ml Price: <span id="filter-price-val" class="mono">₹6,000</span></label>
+            <input type="range" id="filter-price" min="1500" max="6000" step="250" value="6000" />
+          </div>
+
+          <div class="filter-control">
+            <label for="filter-sort">Sort By</label>
+            <select id="filter-sort" class="filter-select">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="longevity">Longest Lasting</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <div id="catalog-count">Showing all creations</div>
+          <div class="active-chips" id="active-chips"></div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- Custom Attar Blending Studio -->
+    <section class="section section-alt" id="blender">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">The Apothecary Lab</div>
+          <h2 class="section-title">Compose Your <em>Bespoke</em> Ittar</h2>
+          <p class="section-desc">
+            Layer base oils, sacred heart absolutes, and luminous top notes. Watch your custom oil color blend in real time and engrave your name onto the crystal flacon.
+          </p>
+        </div>
+        <div class="blender-grid" id="blender-root"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Fragrance Finder Quiz -->
+    <section class="section" id="finder">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Private Consultation</div>
+          <h2 class="section-title">Find Your <em>Signature</em> Ruh</h2>
+          <p class="section-desc">
+            Answer four short questions and our master blender algorithm will pair you with your ideal alcohol-free oils and compatibility score.
+          </p>
+        </div>
+        <div class="quiz-shell" id="quiz-root"></div>
+      </div>
+    </section>
+
+    <!-- Heritage Deg-Bhapka Craft -->
+    <section class="section section-alt" id="craft">
+      <div class="container">
+        <div class="craft-grid">
+          <div class="craft-visual">
+            <img src="assets/images/heritage-craft.svg" alt="Illustrated diagram of traditional Kannauj copper deg-bhapka hydro-distillation apparatus" />
+          </div>
+          <div>
+            <div class="section-head left" style="margin-bottom: 20px;">
+              <div class="eyebrow">Since 1924</div>
+              <h2 class="section-title">The Sacred Art of <em>Deg-Bhapka</em></h2>
+              <p class="section-desc">
+                No electricity. No harsh solvents. Every bottle begins over a slow wood-and-dung fire inside Kannauj’s ancestral distillation courtyards.
+              </p>
+            </div>
+            <div class="craft-steps">
+              <div class="craft-step">
+                <div class="craft-num">01</div>
+                <div>
+                  <h4>Dawn-Harvested Botanicals</h4>
+                  <p>Damask roses, jasmine buds, saffron, and wet river clay are gathered before sunrise when volatile nectar peaks.</p>
+                </div>
+              </div>
+              <div class="craft-step">
+                <div class="craft-num">02</div>
+                <div>
+                  <h4>Sealed Copper Deg Heating</h4>
+                  <p>Sealed tightly with clay and cotton paste, botanicals simmer softly with spring water over gentle embers for hours.</p>
+                </div>
+              </div>
+              <div class="craft-step">
+                <div class="craft-num">03</div>
+                <div>
+                  <h4>Chilled Bamboo Bhapka Condensation</h4>
+                  <p>A hollow bamboo <em>chonga</em> carries aromatic steam into a cooled copper receiver lined with pure Mysore sandalwood oil.</p>
+                </div>
+              </div>
+              <div class="craft-step">
+                <div class="craft-num">04</div>
+                <div>
+                  <h4>Resting & Maturation</h4>
+                  <p>Excess moisture settles away, and the pure ruh rests in breathable leather bottles to round every sharp edge into silk.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discovery Vault Spotlight -->
+    <section class="section" id="discovery">
+      <div class="container" id="spotlight-root"></div>
+    </section>
+
+    <!-- Dynamic Customer Reviews -->
+    <section class="section section-alt" id="reviews">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Patron Ledger</div>
+          <h2 class="section-title">Words from Our <em>Collectors</em></h2>
+          <p class="section-desc">
+            Every review is live and tied to our catalog. Filter by rating or record your own impression after experiencing a harvest batch.
+          </p>
+        </div>
+        <div class="reviews-layout" id="reviews-root"></div>
+      </div>
+    </section>
+
+    <!-- Private Harvest Newsletter -->
+    <section class="section">
+      <div class="container">
+        <div class="newsletter-box">
+          <div>
+            <div class="eyebrow" style="margin-bottom: 10px;">Private Harvest Waitlist</div>
+            <h2 class="section-title" style="font-size: clamp(1.9rem, 3.2vw, 2.7rem);">Receive First Pour Alerts &amp; <em>10% Off</em></h2>
+            <p class="section-desc">
+              Small-batch Assam oud and monsoon mitti harvests sell out within days. Join the ledger for early access and instant promo code <span class="mono" style="color: var(--gold-bright);">WELCOME10</span>.
+            </p>
+          </div>
+          <div>
+            <form class="newsletter-form" id="newsletter-form" novalidate>
+              <input type="email" id="newsletter-email" placeholder="your.name@domain.com" required aria-label="Email address" />
+              <button type="submit" class="btn btn-primary">Join Ledger</button>
+            </form>
+            <div class="form-msg" id="newsletter-msg"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Trust Badges Strip -->
+    <section class="trust-strip" aria-label="Our guarantees">
+      <div class="container">
+        <div class="trust-strip-grid">
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2.5C12 2.5 6 9.5 6 14C6 17.3 8.7 20 12 20C15.3 20 18 17.3 18 14C18 9.5 12 2.5 12 2.5Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-badge-title">100% Pure Alcohol-Free Oil</div>
+              <div class="trust-badge-sub">Skin-safe concentrated ruh</div>
+            </div>
+          </div>
+
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M12 2L4 5.5V11C4 16.2 7.4 20.8 12 22C16.6 20.8 20 16.2 20 11V5.5L12 2Z" />
+                <path d="M9 12L11 14L15 10" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-badge-title">Authentic Kannauj Craft</div>
+              <div class="trust-badge-sub">Traditional deg-bhapka distilled</div>
+            </div>
+          </div>
+
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="3" y="8" width="18" height="4" rx="1" />
+                <path d="M5 12V20H19V12" />
+                <path d="M12 8V20" />
+                <path d="M12 8C12 5 9.5 3.5 8 5C6.5 6.5 9 8 12 8Z" />
+                <path d="M12 8C12 5 14.5 3.5 16 5C17.5 6.5 15 8 12 8Z" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-badge-title">Complimentary Gift Wrapping</div>
+              <div class="trust-badge-sub">Velvet box &amp; brass dipstick</div>
+            </div>
+          </div>
+
+          <div class="trust-badge-item">
+            <div class="trust-badge-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M1 3H15V16H1V3Z" />
+                <path d="M15 8H19L23 12V16H15V8Z" />
+                <circle cx="5.5" cy="18.5" r="2.2" />
+                <circle cx="18.5" cy="18.5" r="2.2" />
+              </svg>
+            </div>
+            <div>
+              <div class="trust-badge-title">Pan-India Delivery</div>
+              <div class="trust-badge-sub">Free express above ₹2,500</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom: 14px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 2L14 7H10L12 2Z" />
+                <path d="M9.5 7H14.5L15 10C17.5 11.8 18.5 14.5 18.5 17C18.5 20.1 15.6 22 12 22C8.4 22 5.5 20.1 5.5 17C5.5 14.5 6.5 11.8 9 10L9.5 7Z" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">Noor-e-Kannauj</span>
+              <span class="brand-sub">Est. 1924 · Perfumery House</span>
+            </span>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--text-muted); max-width: 340px; line-height: 1.7;">
+            Third-generation perfumers preserving India’s ancient deg-bhapka hydro-distillation tradition. Pure, alcohol-free botanical perfume oils bottled to order in hand-cut crystal.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h5>Explore</h5>
+          <ul class="footer-links">
+            <li><a href="#collection">All Ittars</a></li>
+            <li><a href="#blender">Bespoke Blend Studio</a></li>
+            <li><a href="#finder">Signature Scent Finder</a></li>
+            <li><a href="#discovery">Royal Discovery Vault</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Patron Services</h5>
+          <ul class="footer-links">
+            <li><button type="button" id="footer-orders-btn">Track My Order</button></li>
+            <li><button type="button" id="footer-wishlist-btn">Saved Wishlist</button></li>
+            <li><button type="button" id="footer-review-btn">Write a Review</button></li>
+            <li><button type="button" id="footer-admin-btn">Store Manager Portal</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Atelier</h5>
+          <ul class="footer-links">
+            <li>Ganga Bazar Lane, Kannauj, UP</li>
+            <li>concierge@noor-e-kannauj.in</li>
+            <li>Mon–Sat · 10:00 AM – 7:30 PM IST</li>
+            <li>Worldwide Express Shipping</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Noor-e-Kannauj Artisanal Ittar House. All rights reserved.</span>
+        <span>Demo storefront · Full cart, checkout, reviews &amp; admin console persist locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shared Backdrop -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- Shopping Bag Drawer -->
+  <aside class="drawer" id="cart-drawer" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h3>Your Bag</h3>
+      <button class="close-btn" data-close-all aria-label="Close bag">×</button>
+    </div>
+    <div class="shipping-meter" id="shipping-meter"></div>
+    <div class="drawer-body" id="cart-body"></div>
+    <div class="drawer-foot" id="cart-foot"></div>
+  </aside>
+
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlist-drawer" aria-label="Saved wishlist">
+    <div class="drawer-head">
+      <h3>Saved Fragrances</h3>
+      <button class="close-btn" data-close-all aria-label="Close wishlist">×</button>
+    </div>
+    <div class="drawer-body" id="wishlist-body"></div>
+  </aside>
+
+  <!-- Search Command Palette Modal -->
+  <div class="modal" id="search-modal" role="dialog" aria-modal="true" aria-label="Search fragrances">
+    <div class="modal-panel narrow">
+      <div class="modal-head">
+        <h3>Search the Vault</h3>
+        <button class="close-btn" data-close-all aria-label="Close search">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="filter-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" /><path d="M20 20L16.5 16.5" />
+          </svg>
+          <input type="search" id="modal-search-input" placeholder="Try: Assam, Damask rose, Saffron, Rain, Sandalwood..." />
+        </div>
+        <div class="search-results-list" id="modal-search-results"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Detail / Quick-View Modal -->
+  <div class="modal" id="pdp-modal" role="dialog" aria-modal="true" aria-label="Product details">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3 id="pdp-head-title">Ittar Details</h3>
+        <button class="close-btn" data-close-all aria-label="Close details">×</button>
+      </div>
+      <div class="modal-body" id="pdp-body"></div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="modal-panel narrow">
+      <div class="modal-head">
+        <h3 id="checkout-head-title">Express Checkout</h3>
+        <button class="close-btn" data-close-all aria-label="Close checkout">×</button>
+      </div>
+      <div class="modal-body" id="checkout-body"></div>
+    </div>
+  </div>
+
+  <!-- Orders & Tracking Modal -->
+  <div class="modal" id="orders-modal" role="dialog" aria-modal="true" aria-label="Track orders">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>Orders &amp; Tracking</h3>
+        <button class="close-btn" data-close-all aria-label="Close orders">×</button>
+      </div>
+      <div class="modal-body" id="orders-body"></div>
+    </div>
+  </div>
+
+  <!-- Write Review Modal -->
+  <div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-label="Write a review">
+    <div class="modal-panel narrow">
+      <div class="modal-head">
+        <h3>Record Your Impression</h3>
+        <button class="close-btn" data-close-all aria-label="Close review form">×</button>
+      </div>
+      <div class="modal-body" id="review-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Store Admin Console Modal -->
+  <div class="modal" id="admin-modal" role="dialog" aria-modal="true" aria-label="Store manager console">
+    <div class="modal-panel wide">
+      <div class="modal-head">
+        <h3>Store Manager Console</h3>
+        <button class="close-btn" data-close-all aria-label="Close admin console">×</button>
+      </div>
+      <div class="modal-body" id="admin-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Ordered classic scripts (zero CORS issues on file:// and HTTP) -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
